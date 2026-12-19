@@ -915,3 +915,5 @@ button {
   *,*::before,*::after{animation:none!important;transition:none!important}
   .muncul{opacity:1;transform:none}
 }
+
+.kartu-informasi p.teks-hijau{color:var(--hijau);font-weight:bold}

@@ -43,6 +43,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---------- Riwayat transaksi (per NPM, disimpan di browser) ---------- */
+  const kunciRiwayat = 'kk-riwayat-' + SES.npm;
+  const muatRiwayat = () => { try { return JSON.parse(localStorage.getItem(kunciRiwayat)) || []; } catch (e) { return []; } };
+  const simpanRiwayat = item => {
+    const data = muatRiwayat();
+    if (data.some(d => d.nomor === item.nomor)) return; // pesanan yang sama tidak dicatat dua kali
+    data.unshift(item);
+    try { localStorage.setItem(kunciRiwayat, JSON.stringify(data)); } catch (e) {}
+  };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const wadahRiwayat = $('#daftar-riwayat');
+  if (wadahRiwayat) {
+    const data = muatRiwayat();
+    wadahRiwayat.innerHTML = data.length
+      ? '<div class="kartu-informasi">' + data.map(d =>
+          `<div class="baris-riwayat"><div><strong>${esc(d.menu)}</strong><p>${esc(d.nomor)} · ${esc(d.jumlah)} · ${esc(d.tanggal)}</p><p>Dibayar via ${esc(d.metode)}</p></div><div style="text-align:right"><strong>${esc(d.harga)}</strong><p class="teks-hijau">Dibayar</p></div></div>`).join('') + '</div>'
+      : '<div class="kotak-kosong"><div class="emoji">🧾</div><strong>Belum ada transaksi</strong><p>Pesanan yang sudah dibayar akan tercatat di sini.</p></div>';
+  }
+
   /* ---------- Lencana keranjang di menu Pesanan ---------- */
   const navPesanan = $('.menu-navigasi[href="pesanan.html"]');
   const lencana = document.createElement('i');
@@ -174,6 +193,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const s = $('.status-belum');
         if (s) { s.textContent = 'Lunas'; s.className = 'status-lunas'; }
         $('.status-pembayaran p').textContent = 'Dibayar via ' + metode;
+        const baris = $$('.ringkasan-baris strong');
+        const tgl = new Date();
+        simpanRiwayat({
+          nomor: baris[0].textContent, menu: baris[1].textContent, jumlah: baris[2].textContent,
+          harga: rupiah(target), metode,
+          tanggal: tgl.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + tgl.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        });
         toast('Pembayaran via ' + metode + ' berhasil ✓');
       }, 1600);
     });
