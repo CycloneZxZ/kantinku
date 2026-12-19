@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk - KantinKu</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#0f3d2b}
+.login{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh}
+.sisi-merek{position:relative;overflow:hidden;color:#fff;padding:44px 52px;display:flex;flex-direction:column;background:linear-gradient(155deg,#105239,#176b4a 55%,#2e9568)}
+.sisi-merek::before,.sisi-merek::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);animation:hanyut 14s ease-in-out infinite alternate}
+.sisi-merek::before{width:420px;height:420px;top:-140px;right:-120px}
+.sisi-merek::after{width:300px;height:300px;bottom:-110px;left:-90px;animation-duration:18s}
+@keyframes hanyut{to{transform:translate(-30px,40px) scale(1.12)}}
+@keyframes muncul-bulat{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes masuk-kanan{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes goyang{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes gelombang{0%{transform:scaleY(1)}50%{transform:scaleY(1.9)}100%{transform:scaleY(1)}}
+.sisi-merek .logo{color:#fff;position:relative;z-index:2}
+.sisi-merek .logo span:last-child,.sisi-merek .logo .keterangan-logo{color:#d7f3df}
+.sisi-merek .logo-icon{background:rgba(255,255,255,.18)}
+.foto-melayang{position:relative;flex:1;min-height:300px}
+.foto-melayang img{position:absolute;border-radius:50%;object-fit:cover;border:6px solid rgba(255,255,255,.9);box-shadow:0 18px 40px rgba(0,0,0,.25);opacity:0;animation:muncul-bulat .7s cubic-bezier(.3,1.5,.5,1) forwards,melayang 6s ease-in-out infinite}
+.f1{width:190px;height:190px;left:6%;top:8%;animation-delay:.2s,.9s}
+.f2{width:120px;height:120px;left:50%;top:2%;animation-delay:.4s,1.4s}
+.f3{width:150px;height:150px;left:56%;top:42%;animation-delay:.6s,.2s}
+.f4{width:130px;height:130px;left:14%;top:58%;animation-delay:.8s,2s}
+.sisi-merek h2{font-size:30px;line-height:1.25;position:relative;z-index:2}
+.sisi-merek p{color:#d7f3df;margin-top:10px;font-size:14px;position:relative;z-index:2}
+.sisi-form{background:var(--latar);display:grid;place-items:center;padding:30px}
+.kartu-login{width:min(410px,100%);background:#fff;border-radius:20px;padding:34px;box-shadow:0 20px 50px rgba(16,82,57,.14);animation:masuk-kanan .7s cubic-bezier(.2,.8,.3,1) both;transition:opacity .5s,transform .5s}
+.kartu-login.goyang{animation:goyang .45s}
+.kartu-login.keluar{opacity:0;transform:scale(.94) translateY(-10px)}
+.kartu-login h1{font-size:25px;margin-bottom:6px}
+.bidang{margin-top:20px}
+.bidang label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}
+.kolom{display:flex;align-items:center;gap:10px;border:2px solid var(--garis);border-radius:12px;padding:0 14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.kolom:focus-within{border-color:var(--hijau);box-shadow:0 0 0 4px rgba(23,107,74,.12)}
+.kolom input{flex:1;border:none;outline:none;padding:14px 0;font:inherit;font-size:14px;background:none}
+.ik{filter:grayscale(1);opacity:.6;transition:.2s}
+.kolom:focus-within .ik{filter:none;opacity:1;transform:scale(1.15)}
+.segmen{display:flex;gap:3px;margin-top:10px}
+.segmen span{flex:1;height:6px;border-radius:3px;background:var(--garis);transform-origin:bottom;transition:background .25s}
+.segmen span.isi{background:#9bc9aa}
+.sah .segmen span.isi{background:var(--hijau);animation:gelombang .5s both;animation-delay:var(--w,0s)}
+.info,.galat{display:block;font-size:11px;margin-top:6px}
+.info{color:var(--abu);transition:color .2s}
+.info.lengkap{color:var(--hijau);font-weight:bold}
+.galat{color:#b84a43;min-height:0}
+.salah .kolom{border-color:#e08a82;background:#fff8f7}
+.kartu-login .tombol-penuh{margin-top:26px;padding:15px;font-size:14px}
+.catatan-login{margin-top:16px;text-align:center;color:var(--abu);font-size:11px}
+@media(max-width:800px){.login{grid-template-columns:1fr}.sisi-merek{padding:24px}.foto-melayang,.sisi-merek p{display:none}.sisi-merek h2{font-size:20px;margin-top:14px}.kartu-login{padding:26px}.login{grid-template-rows:auto 1fr}.sisi-form{align-items:start;padding:20px 16px 30px}}
+</style>
+</head>
+<body>
+<main class="login">
+  <section class="sisi-merek">
+    <a class="logo" href="login.html"><span class="logo-icon">🍽️</span><span>Kantin<span>Ku</span><small class="keterangan-logo">KANTIN KAMPUS DIGITAL</small></span></a>
+    <div class="foto-melayang" aria-hidden="true">
+      <img class="f1" src="images/ayam-geprek.jpg" alt="">
+      <img class="f2" src="images/es-teh-lemon.jpg" alt="">
+      <img class="f3" src="images/nasi-goreng.jpg" alt="">
+      <img class="f4" src="images/mie-ayam.jpg" alt="">
+    </div>
+    <h2>Lapar di sela kuliah?<br>Pesan dulu, ambil saat siap.</h2>
+    <p>Tanpa antre dan tanpa menghabiskan waktu istirahatmu.</p>
+  </section>
+  <section class="sisi-form">
+    <form id="form" class="kartu-login" novalidate autocomplete="off">
+      <h1>Masuk ke KantinKu</h1>
+      <p class="deskripsi">Gunakan nama dan NPM kampusmu.</p>
+      <div class="bidang">
+        <label for="nama">Nama lengkap</label>
+        <div class="kolom"><span class="ik">👤</span><input id="nama" type="text" placeholder="Contoh: Budi Santoso" maxlength="50" autocomplete="name"></div>
+        <small class="galat"></small>
+      </div>
+      <div class="bidang">
+        <label for="npm">NPM</label>
+        <div class="kolom"><span class="ik">🎓</span><input id="npm" type="text" inputmode="numeric" placeholder="15 digit angka" maxlength="15"></div>
+        <div class="segmen" id="segmen" aria-hidden="true"></div>
+        <small class="info" id="hitung">0 / 15 digit</small>
+        <small class="galat"></small>
+      </div>
+      <button class="tombol tombol-penuh" id="masuk" type="submit">Masuk</button>
+      <p class="catatan-login">Prototipe: data login hanya disimpan di browser ini.</p>
+    </form>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  try { if (localStorage.getItem('kk-user')) { location.replace('index.html'); return; } } catch (e) {}
+  const nama = $('#nama'), npm = $('#npm'), form = $('#form'), btn = $('#masuk'), seg = $('#segmen'), hit = $('#hitung');
+  for (let i = 0; i < 15; i++) { const s = document.createElement('span'); s.style.setProperty('--w', i * 35 + 'ms'); seg.append(s); }
+  const ss = [...seg.children];
+  const polaNama = /^\p{L}[\p{L} .'-]{2,}$/u;
+  const galat = (el, pesan) => { const b = el.closest('.bidang'); b.querySelector('.galat').textContent = pesan; b.classList.toggle('salah', !!pesan); return !pesan; };
+  const rapi = () => nama.value.trim().replace(/\s+/g, ' ');
+  const cekNama = () => { const v = rapi(); return galat(nama, !v ? 'Nama wajib diisi.' : !polaNama.test(v) ? 'Gunakan huruf saja, minimal 3 karakter.' : ''); };
+  const cekNpm = () => { const n = npm.value.length; return galat(npm, n === 15 ? '' : n === 0 ? 'NPM wajib diisi (15 digit).' : `NPM harus 15 digit, baru terisi ${n}.`); };
+
+  nama.addEventListener('blur', () => { if (nama.value) cekNama(); });
+  nama.addEventListener('input', () => { if (nama.closest('.bidang').classList.contains('salah')) cekNama(); });
+  npm.addEventListener('input', () => {
+    npm.value = npm.value.replace(/\D/g, '').slice(0, 15);
+    const n = npm.value.length, b = npm.closest('.bidang');
+    ss.forEach((s, i) => s.classList.toggle('isi', i < n));
+    hit.textContent = n + ' / 15 digit';
+    hit.classList.toggle('lengkap', n === 15);
+    b.classList.remove('sah'); void b.offsetWidth;
+    b.classList.toggle('sah', n === 15);
+    if (b.classList.contains('salah')) cekNpm();
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const a = cekNama(), b = cekNpm();
+    if (!(a && b)) {
+      form.classList.remove('goyang'); void form.offsetWidth; form.classList.add('goyang');
+      (a ? npm : nama).focus();
+      return;
+    }
+    btn.disabled = true; btn.classList.add('muat');
+    setTimeout(() => {
+      btn.classList.remove('muat'); btn.classList.add('sukses'); btn.textContent = '✓ Berhasil masuk';
+      try { localStorage.setItem('kk-user', JSON.stringify({ nama: rapi(), npm: npm.value })); } catch (e) {}
+      form.classList.add('keluar');
+      setTimeout(() => { location.href = 'index.html'; }, 700);
+    }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
