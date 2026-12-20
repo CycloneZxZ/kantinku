@@ -25,91 +25,34 @@
     <h1 class="judul-halaman">Halo, Mahasiswa!</h1>
     <p class="deskripsi">Mau makan apa hari ini? Pesan makanan favoritmu dengan mudah tanpa perlu antre.</p>
 </section>
-
 <div class="baris-pencarian">
-    <input class="pencarian" type="search" placeholder="Cari makanan atau minuman...">
+    <input class="pencarian" type="search" placeholder="Cari makanan, minuman, atau nama kedai...">
     <button class="tombol" type="button">Cari</button>
 </div>
-
 <section>
-    <div class="judul-bagian">
-        <h2>Kategori Menu</h2>
-        <a class="link-hijau" href="#menu">Lihat menu ↓</a>
-    </div>
+    <div class="judul-bagian"><h2>Kategori Menu</h2><a class="link-hijau" href="#menu">Lihat menu ↓</a></div>
     <div class="daftar-kategori">
-        <a class="kategori aktif" data-kat="berat" href="#menu"><span class="ikon-kategori">🍛</span><strong>Makanan Berat</strong><small>12 menu</small></a>
-        <a class="kategori" data-kat="minuman" href="#menu"><span class="ikon-kategori">🥤</span><strong>Minuman</strong><small>8 menu</small></a>
-        <a class="kategori" data-kat="ringan" href="#menu"><span class="ikon-kategori">🍟</span><strong>Makanan Ringan</strong><small>10 menu</small></a>
-        <a class="kategori" href="#promo"><span class="ikon-kategori">🏷️</span><strong>Menu Promo</strong><small>5 promo</small></a>
+        <a class="kategori" data-kat="berat" href="#menu"><span class="ikon-kategori">🍛</span><strong>Makanan Berat</strong><small></small></a>
+        <a class="kategori" data-kat="minuman" href="#menu"><span class="ikon-kategori">🥤</span><strong>Minuman</strong><small></small></a>
+        <a class="kategori" data-kat="ringan" href="#menu"><span class="ikon-kategori">🍟</span><strong>Makanan Ringan</strong><small></small></a>
+        <a class="kategori" data-kat="promo" href="#menu"><span class="ikon-kategori">🏷️</span><strong>Menu Promo</strong><small></small></a>
     </div>
 </section>
-
 <section class="banner-promo" id="promo">
     <div>
         <span class="label-promo">PROMO HARI INI</span>
         <h2>Istirahat Lebih Hemat,<br>Perut Tetap Kenyang!</h2>
         <p>Nikmati potongan harga hingga 20% untuk menu pilihan.</p>
-        <a class="tombol" href="#menu" style="background:white;color:#176b4a;margin-top:14px">Lihat Menu</a>
+        <a class="tombol" data-kat="promo" href="#menu" style="background:white;color:#176b4a;margin-top:14px">Lihat Menu Promo</a>
     </div>
 </section>
-
 <section id="menu">
-    <div class="judul-bagian">
-        <h2>Menu Populer</h2>
-        <span class="link-hijau">Rekomendasi untukmu</span>
-    </div>
-    <div class="daftar-menu">
-        <article class="kartu-menu" data-kat="berat">
-            <div class="foto-menu">
-                <img src="images/ayam-geprek.jpg" alt="Nasi Ayam Geprek" loading="lazy">
-            </div>
-            <div class="info-menu">
-                <span class="status">● Tersedia</span>
-                <div class="nama-menu"><strong>Nasi Ayam Geprek</strong><span class="rating">★ 4.8</span></div>
-                <p class="asal-menu">Warung Bu Sari · Makanan Berat</p>
-                <div class="bawah-menu"><span class="harga">Rp18.000</span><button class="tambah" type="button" aria-label="Tambah menu">+</button></div>
-            </div>
-        </article>
-        <article class="kartu-menu" data-kat="minuman">
-            <div class="foto-menu foto-dua">
-                <img src="images/es-teh-lemon.jpg" alt="Es Teh Lemon" loading="lazy">
-            </div>
-            <div class="info-menu">
-                <span class="status">● Tersedia</span>
-                <div class="nama-menu"><strong>Es Teh Lemon</strong><span class="rating">★ 4.7</span></div>
-                <p class="asal-menu">Fresh Drink · Minuman</p>
-                <div class="bawah-menu"><span class="harga">Rp7.000</span><button class="tambah" type="button" aria-label="Tambah menu">+</button></div>
-            </div>
-        </article>
-        <article class="kartu-menu" data-kat="berat">
-            <div class="foto-menu foto-tiga">
-                <img src="images/mie-ayam.jpg" alt="Mie Ayam Bakso" loading="lazy">
-            </div>
-            <div class="info-menu">
-                <span class="status habis">● Habis</span>
-                <div class="nama-menu"><strong>Mie Ayam Bakso</strong><span class="rating">★ 4.9</span></div>
-                <p class="asal-menu">Bakso Pak Ali · Makanan Berat</p>
-                <div class="bawah-menu"><span class="harga">Rp20.000</span><button class="tambah" type="button" disabled style="background:#b9c1bc">+</button></div>
-            </div>
-        </article>
-
-        <article class="kartu-menu" data-kat="berat">
-            <div class="foto-menu foto-empat">
-                <img src="images/nasi-goreng.jpg" alt="Nasi Goreng Spesial" loading="lazy">
-            </div>
-            <div class="info-menu">
-                <span class="status">● Tersedia</span>
-                <div class="nama-menu"><strong>Nasi Goreng Spesial</strong><span class="rating">★ 4.8</span></div>
-                <p class="asal-menu">Warung Bu Sari · Makanan Berat</p>
-                <div class="bawah-menu"><span class="harga">Rp15.000</span><button class="tambah" type="button" aria-label="Tambah menu">+</button></div>
-            </div>
-        </article>
-    </div>
+    <div class="judul-bagian"><h2>Daftar Menu</h2><span class="link-hijau" id="jumlah-menu"></span></div>
+    <div class="daftar-menu" id="daftar-menu"></div>
 </section>
-
 <div class="info-waktu">
     <span style="font-size:27px">⏱️</span>
-    <div><strong>Hemat waktu istirahatmu</strong><p>Pesan sekarang, lalu ambil makanan saat pesanan siap.</p></div>
+    <div><strong>Hemat waktu istirahatmu</strong><p>Pesan sekarang, bayar, lalu ambil makanan saat pesanan siap.</p></div>
 </div>
 </main>
 <nav class="navigasi" aria-label="Navigasi utama">
@@ -120,7 +63,6 @@
 <a class="menu-navigasi " href="profil.html"><span>♙</span>Profil</a>
 </nav>
 </div>
-
 <script src="app.js"></script>
 </body>
 </html>

@@ -917,3 +917,64 @@ button {
 }
 
 .kartu-informasi p.teks-hijau{color:var(--hijau);font-weight:bold}
+
+/* ===== ALUR PESANAN TERPADU ===== */
+.stepper{display:inline-flex;align-items:center;gap:2px;background:var(--hijau-muda);border-radius:10px;padding:2px}
+.stepper button{width:28px;height:28px;border:none;border-radius:8px;background:var(--hijau);color:#fff;font-size:18px;line-height:1;transition:transform .15s}
+.stepper button:active{transform:scale(.85)}
+.stepper b{min-width:26px;text-align:center;font-size:13px}
+.stepper b.pop{animation:lompat .3s}
+.foto-menu{position:relative}
+.emoji-menu{font-size:64px;transition:transform .4s}
+.kartu-menu:hover .emoji-menu{transform:scale(1.18) rotate(-6deg)}
+.pita{position:absolute;top:10px;left:10px;background:#e5533d;color:#fff;font-size:11px;font-weight:bold;padding:4px 9px;border-radius:20px}
+.harga s{color:var(--abu);font-weight:normal;font-size:11px;margin-left:3px}
+.bar-keranjang{position:fixed;left:50%;bottom:78px;transform:translate(-50%,150%);width:min(1040px,calc(100% - 28px));display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--hijau);color:#fff;padding:13px 20px;border-radius:14px;box-shadow:0 10px 26px rgba(16,82,57,.35);z-index:11;font-size:13px;font-weight:bold;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.bar-keranjang.tampil{transform:translate(-50%,0)}
+.toast{bottom:140px}
+.anim-masuk{animation:masuk .45s both;animation-delay:var(--d,0s)}
+.baris-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--garis)}
+.baris-item p{color:var(--abu);font-size:12px}
+.label-catatan{display:block;font-size:12px;font-weight:bold;margin:16px 0 6px}
+textarea{width:100%;border:1px solid var(--garis);border-radius:10px;padding:11px;font:inherit;font-size:13px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--hijau)}
+.aksi-pesanan{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tombol-bahaya{background:#fff0ee;color:#b84a43}
+.tombol-bahaya:hover{background:#ffe0dc}
+.tombol-bahaya.yakin{background:#b84a43;color:#fff}
+.pil{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+.pil.bayar,.pil.diterima{background:#fff1d6;color:#a36a0c}
+.pil.dimasak{background:#e6f0ff;color:#2f5fb3}
+.pil.siap,.pil.selesai{background:#e3f6ea;color:var(--hijau)}
+.pil.batal{background:#fff0ee;color:#b84a43}
+.pil.siap{animation:denyut 1.4s infinite}
+.tab-riwayat{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.chip{border:1px solid var(--garis);background:#fff;border-radius:20px;padding:8px 15px;font-size:12px;font-weight:bold;color:var(--abu);transition:.2s}
+.chip.aktif{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.item-riwayat{border:1px solid var(--garis);border-radius:13px;margin-top:14px;overflow:hidden;animation:masuk .4s both}
+.kepala-r{display:flex;justify-content:space-between;gap:14px;padding:16px 18px;cursor:pointer;transition:background .2s}
+.kepala-r:hover{background:#f7faf7}
+.kepala-r p{color:var(--abu);font-size:12px;margin-top:4px}
+.detail-r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.detail-r>div{overflow:hidden}
+.item-riwayat.buka .detail-r{grid-template-rows:1fr}
+.isi-r{padding:6px 18px 16px;border-top:1px dashed var(--garis)}
+.statistik{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{border:1px solid var(--garis);border-radius:12px;padding:16px;text-align:center}
+.stat strong{display:block;font-size:19px;color:var(--hijau)}
+.stat span{font-size:11px;color:var(--abu)}
+.info-metode{margin-top:14px;padding:14px;border-radius:10px;background:#f6f9f6;font-size:12px;color:var(--abu);text-align:center;animation:masuk .35s both}
+.info-metode svg{display:block;margin:0 auto 8px;border:1px solid var(--garis);border-radius:10px}
+@media(max-width:700px){.statistik{gap:8px}.stat{padding:12px 6px}.stat strong{font-size:15px}}
+
+/* Perbaikan: bar keranjang tidak menutupi navigasi */
+.bar-keranjang{bottom:84px;visibility:hidden;opacity:0;transform:translate(-50%,24px);transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s,visibility 0s .4s}
+.bar-keranjang.tampil{visibility:visible;opacity:1;transform:translate(-50%,0);transition-delay:0s}
+body.ada-bar .aplikasi{padding-bottom:150px}
+/* Gambar menu */
+.foto-menu svg{width:100%;height:100%;display:block}
+.foto-menu img{position:absolute;inset:0}
+.kartu-menu:hover .foto-menu svg{transform:scale(1.07)}
+.foto-menu svg{transition:transform .5s}
+
+.kartu-menu[data-id="alpukat"] .foto-menu img{object-position:center 25%}

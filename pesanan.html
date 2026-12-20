@@ -20,60 +20,12 @@
 </header>
 
 <main class="konten">
-
 <p class="label-kecil">PESANAN SAYA</p>
-<h1 class="judul-halaman">Pelacakan Pesanan</h1>
-<p class="deskripsi">Lihat perkembangan pesananmu dan status pembayarannya.</p>
-
-<section class="kartu-pesanan">
-    <div class="header-pesanan">
-        <div>
-            <strong>Pesanan #KK-00125</strong>
-            <p class="nomor-pesanan">Dipesan hari ini · 12.15 WIT</p>
-        </div>
-        <span class="badge-status">● Sedang dimasak</span>
-    </div>
-
-    <div class="detail-pesanan">
-        <div>
-            <strong>Nasi Ayam Geprek</strong>
-            <p>1 porsi · Warung Bu Sari</p>
-        </div>
-        <strong>Rp18.000</strong>
-    </div>
-
-    <h3 style="font-size:14px;margin-top:8px">Status pesanan</h3>
-    <div class="timeline">
-        <div class="tahap selesai">
-            <div class="lingkaran-tahap">✓</div>
-            <strong>Diterima</strong>
-            <small>12.16</small>
-        </div>
-        <div class="tahap aktif">
-            <div class="lingkaran-tahap">2</div>
-            <strong>Dimasak</strong>
-            <small>Berlangsung</small>
-        </div>
-        <div class="tahap">
-            <div class="lingkaran-tahap">3</div>
-            <strong>Siap diambil</strong>
-            <small>Menunggu</small>
-        </div>
-    </div>
-
-    <div class="status-pembayaran">
-        <div>
-            <strong>Status pembayaran</strong>
-            <p>Pilih metode dan selesaikan pembayaran.</p>
-        </div>
-        <span class="status-belum">Belum dibayar</span>
-    </div>
-
-    <a href="pembayaran.html" class="tombol" style="margin-top:16px">Lanjut ke Pembayaran</a>
-</section>
-
-<p class="catatan-demo">Catatan: status dan nomor pesanan di atas merupakan data contoh untuk demonstrasi prototipe.</p>
-
+<h1 class="judul-halaman">Pesanan Saya</h1>
+<p class="deskripsi">Atur keranjang, buat pesanan, lalu pantau statusnya sampai siap diambil.</p>
+<div id="sek-keranjang"></div>
+<div id="sek-aktif"></div>
+<div id="halaman"></div>
 </main>
 <nav class="navigasi" aria-label="Navigasi utama">
 <a class="menu-navigasi " href="index.html"><span>⌂</span>Beranda</a>
@@ -83,7 +35,6 @@
 <a class="menu-navigasi " href="profil.html"><span>♙</span>Profil</a>
 </nav>
 </div>
-
 <script src="app.js"></script>
 </body>
 </html>

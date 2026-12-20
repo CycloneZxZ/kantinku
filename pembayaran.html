@@ -20,73 +20,10 @@
 </header>
 
 <main class="konten">
-
 <p class="label-kecil">TRANSAKSI AMAN DAN MUDAH</p>
 <h1 class="judul-halaman">Pembayaran</h1>
 <p class="deskripsi">Pilih metode pembayaran yang paling nyaman untukmu.</p>
-
-<div class="layout-pembayaran">
-    <section class="kotak-pembayaran">
-        <h2>Pilih Metode Pembayaran</h2>
-        <p class="bantuan-pembayaran">Satu pesanan dapat dibayar menggunakan salah satu metode berikut.</p>
-
-        <label class="pilihan-metode">
-            <input type="radio" name="metode" value="QRIS" checked>
-            <span class="isi-metode">
-                <span class="ikon-metode">▦</span>
-                <span class="teks-metode"><strong>QRIS</strong><small>Scan kode QR dari aplikasi pembayaran</small></span>
-                <span class="radio-bulat"></span>
-            </span>
-        </label>
-
-        <label class="pilihan-metode">
-            <input type="radio" name="metode" value="E-Wallet">
-            <span class="isi-metode">
-                <span class="ikon-metode">📱</span>
-                <span class="teks-metode"><strong>E-Wallet</strong><small>Contoh: GoPay, OVO, DANA, dan ShopeePay</small></span>
-                <span class="radio-bulat"></span>
-            </span>
-        </label>
-
-        <label class="pilihan-metode">
-            <input type="radio" name="metode" value="Saldo Kampus">
-            <span class="isi-metode">
-                <span class="ikon-metode">🎓</span>
-                <span class="teks-metode"><strong>Saldo Digital Kampus</strong><small>Pembayaran menggunakan saldo akun kampus</small></span>
-                <span class="radio-bulat"></span>
-            </span>
-        </label>
-
-        <label class="pilihan-metode">
-            <input type="radio" name="metode" value="Tunai">
-            <span class="isi-metode">
-                <span class="ikon-metode">💵</span>
-                <span class="teks-metode"><strong>Bayar Tunai</strong><small>Bayar langsung ke tenant saat mengambil pesanan</small></span>
-                <span class="radio-bulat"></span>
-            </span>
-        </label>
-    </section>
-
-    <aside class="kotak-pembayaran">
-        <h2>Ringkasan Pesanan</h2>
-        <p class="bantuan-pembayaran">Periksa kembali pesanan sebelum membayar.</p>
-        <div class="ringkasan-baris"><span>Nomor pesanan</span><strong>#KK-00125</strong></div>
-        <div class="ringkasan-baris"><span>Menu</span><strong>Nasi Ayam Geprek</strong></div>
-        <div class="ringkasan-baris"><span>Jumlah</span><strong>1 porsi</strong></div>
-        <div class="ringkasan-baris"><span>Harga makanan</span><strong>Rp18.000</strong></div>
-        <div class="ringkasan-baris"><span>Biaya layanan</span><strong>Rp0</strong></div>
-        <div class="total-bayar"><span>Total pembayaran</span><strong>Rp18.000</strong></div>
-
-        <div class="status-pembayaran">
-            <div><strong>Status pembayaran</strong><p>Menunggu pembayaran</p></div>
-            <span class="status-belum">Belum dibayar</span>
-        </div>
-
-        <button class="tombol tombol-penuh" type="button">Konfirmasi Metode Pembayaran</button>
-        <p class="catatan-demo">Tombol konfirmasi hanya contoh tampilan. Proses pembayaran sungguhan memerlukan integrasi layanan pembayaran.</p>
-    </aside>
-</div>
-
+<div id="bayar-hal"></div>
 </main>
 <nav class="navigasi" aria-label="Navigasi utama">
 <a class="menu-navigasi " href="index.html"><span>⌂</span>Beranda</a>
@@ -96,7 +33,6 @@
 <a class="menu-navigasi " href="profil.html"><span>♙</span>Profil</a>
 </nav>
 </div>
-
 <script src="app.js"></script>
 </body>
 </html>
